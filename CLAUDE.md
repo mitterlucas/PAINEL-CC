@@ -334,6 +334,16 @@ reverificar; a lógica está descrita acima, não precisa arqueologia).
   arquivos antigos ficam em `data/source/` (são parte do dado). Nota: o nome
   do HTML de referência ("jan_a_ago") e as validações "1160/1160" da Fase 1
   continuam valendo só para o recorte jan-ago.
+- **2026-11-03 — dados de outubro adicionados:** o export novo veio com o
+  MESMO nome `Relacionamento_Telemarketing.xls` e sobrescreveu o de setembro
+  (só tinha outubro, 101 registros) — importar assim teria apagado setembro.
+  Setembro restaurado do git com o nome original; outubro salvo como
+  `Relacionamento_Telemarketing_2026-10.xls` (mtime mais recente). **A cada
+  mês, conferir se o export novo não sobrescreveu um arquivo existente** e
+  dar nome com o mês. 1 Nro. Único repetido (18490: set "Não classificado"
+  → out "Procedente", código 16, data 15/10) — vale o de outubro. `rnc.json`:
+  1.367 registros, 2026-01 a 2026-10, soma 94.514,95, 982 procedentes;
+  conferido que nenhum dos 1.267 anteriores sumiu nem mudou (exceto o 18490).
 - **Decisão descartada em 2026-09-21 — upload de `.xlsx` pela própria UI do
   relatório:** usuário pediu diagnóstico sobre substituir o fluxo manual
   (`pnpm importar-rnc` + commit) por upload direto na interface. Duas
