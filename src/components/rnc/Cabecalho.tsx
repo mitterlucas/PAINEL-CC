@@ -2,7 +2,7 @@ import rncJson from "@/data/rnc.json";
 import { nf0 } from "@/domain/rnc-formatacao";
 import { R_DATA } from "@/domain/rnc-tipos";
 import type { RncData } from "@/domain/rnc-tipos";
-import { COR_RESULTADO } from "./paleta";
+import { COR_RESULTADO, fundoGradiente } from "./paleta";
 import { ThemeToggleButton } from "./ThemeToggleButton";
 
 const data = rncJson as unknown as RncData;
@@ -41,7 +41,7 @@ export function Cabecalho({ onExportarCsv }: { onExportarCsv?: () => void }) {
           <div className="legend-top">
             {data.ress.map((r, i) => (
               <span className="lg" key={r}>
-                <span className="sw" style={{ background: COR_RESULTADO[i] }} />
+                <span className="sw" style={{ background: fundoGradiente(COR_RESULTADO[i]) }} />
                 {r}
               </span>
             ))}

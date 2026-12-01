@@ -2,6 +2,7 @@
 
 import { fmtMet, nf0, nf1, type Metrica } from "@/domain/rnc-formatacao";
 import type { GrupoAgregado } from "@/domain/rnc-filtros";
+import { GRAD_H_SEQ4 } from "../paleta";
 import { caminhoBarraArredondada } from "./svg-math";
 import { TooltipFlutuante } from "./TooltipFlutuante";
 import { useTooltipFlutuante } from "./useTooltipFlutuante";
@@ -65,7 +66,7 @@ export function BarraHorizontal<K>({
               <rect x={LB} y={y} width={iw} height={h} rx={4} fill="var(--rnc-grid)" opacity={0.55} />
               <path
                 d={caminhoBarraArredondada(LB, y, Math.max(w, 1), h, false)}
-                fill="var(--rnc-seq-4)"
+                fill={GRAD_H_SEQ4}
                 className={`mk${dimmed ? " dim" : ""}`}
                 style={{ cursor: aoClicar ? "pointer" : "default" }}
                 onMouseMove={(e) => mostrar(e, d.rotulo, tooltipLinhas)}

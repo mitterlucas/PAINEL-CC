@@ -9,6 +9,7 @@ import type { RncData } from "@/domain/rnc-tipos";
 import { BarraFiltros } from "./BarraFiltros";
 import { Cabecalho } from "./Cabecalho";
 import { Card } from "./Card";
+import { GradientesRnc } from "./GradientesRnc";
 import { alternarBusca, alternarValor, estadoInicial, reduzirEstadoPagina } from "./estado-pagina";
 import { BarraHorizontal } from "./graficos/BarraHorizontal";
 import { GraficoDiaSemana } from "./graficos/GraficoDiaSemana";
@@ -83,6 +84,7 @@ export function RelatorioRncClient({ data }: { data: RncData }) {
 
   return (
     <>
+      <GradientesRnc />
       <Cabecalho onExportarCsv={exportarCsv} />
       <BarraFiltros
         data={data}

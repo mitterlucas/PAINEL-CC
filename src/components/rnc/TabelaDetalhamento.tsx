@@ -5,7 +5,7 @@ import { nf0, nf1 } from "@/domain/rnc-formatacao";
 import { R_DATA, R_NRO, R_PROD, R_QTD, R_RES, R_RNC } from "@/domain/rnc-tipos";
 import type { RncData, RncRow } from "@/domain/rnc-tipos";
 import type { OrdenacaoDetalhamento } from "./estado-pagina";
-import { COR_RESULTADO } from "./paleta";
+import { COR_RESULTADO, fundoGradiente } from "./paleta";
 
 const LIMITE_LINHAS = 400;
 
@@ -109,7 +109,7 @@ const colunas = createColumnHelper<typeof features, LinhaDetalhamento>().columns
       const linha = info.row.original;
       return (
         <span className="pill" style={{ color: "var(--rnc-ink)" }}>
-          <i style={{ background: COR_RESULTADO[linha.resultadoIdx] }} />
+          <i style={{ background: fundoGradiente(COR_RESULTADO[linha.resultadoIdx]) }} />
           {linha.resultado}
         </span>
       );

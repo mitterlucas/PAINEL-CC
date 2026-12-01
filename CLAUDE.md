@@ -354,6 +354,28 @@ reverificar; a lógica está descrita acima, não precisa arqueologia).
   98.579,45, 1.024 procedentes (42 em nov); conferido que nenhum dos 1.367
   anteriores sumiu nem mudou. Testes de integração atualizados (inclusive
   `porMes` agora com 11 meses).
+- **2026-12-01 — novo tema visual (aprovado pelo usuário em prévia):** o
+  visual deixa de ser o do HTML original. Agora são 3 temas fixos no padrão
+  do Stage-Gate — **Claro, Escuro e Névoa** (Névoa é o padrão;
+  `ThemeProvider.tsx` com `enableSystem={false}`, botão
+  `ThemeToggleButton.tsx` alterna entre os três) — com a identidade do site
+  **alltak.com.br**: azul `#0080FF`, marinho `#00205B`/`#000B1E`, dourado
+  `#C8A66A` de apoio, fontes IBM Plex Sans (texto) e Big Shoulders (títulos
+  e números grandes; em `next/font/google` o nome é `Big_Shoulders`). Tudo
+  em `src/app/tema-stage-gate.css` (importado depois de `globals.css`, que
+  ficou intocado). Séries: Procedente = azul, Improcedente = dourado, Acordo
+  Comercial = verde-água, Não classificado = cinza; escala sequencial
+  azul-claro → marinho (o laranja original saiu, inclusive na impressão).
+  Visual "suave": quadros com fundo em degradê e vidro (Escuro/Névoa);
+  barras, fatias e legendas em degradê da cor cheia até o marinho
+  (`GradientesRnc.tsx` define os `<linearGradient>` uma vez por página;
+  `paleta.ts` tem `GRAD_*`/`fundoGradiente`; intensidade em
+  `--rnc-grad-luz/--rnc-grad-fundo/--rnc-grad-escuro`). A decisão da Fase 3
+  de "preservar o frontend do HTML original" fica substituída por esta; a
+  comparação texto-a-texto da Fase 6 continua válida (só mudou estilo).
+  Pendência conhecida, anterior ao tema: aviso de hydration mismatch no
+  donut (diferença na 15ª casa decimal do `d` do path entre Node e
+  navegador) — corrigir arredondando as coordenadas.
 - **Decisão descartada em 2026-09-21 — upload de `.xlsx` pela própria UI do
   relatório:** usuário pediu diagnóstico sobre substituir o fluxo manual
   (`pnpm importar-rnc` + commit) por upload direto na interface. Duas

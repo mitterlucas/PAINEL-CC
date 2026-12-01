@@ -3,6 +3,7 @@
 import { fmtMet, nf0, nf1, type Metrica } from "@/domain/rnc-formatacao";
 import { R_DATA, R_QTD } from "@/domain/rnc-tipos";
 import type { RncRow } from "@/domain/rnc-tipos";
+import { GRAD_V_SEQ3 } from "../paleta";
 import { caminhoBarraArredondada, ticksEixo } from "./svg-math";
 import { TooltipFlutuante } from "./TooltipFlutuante";
 import { useTooltipFlutuante } from "./useTooltipFlutuante";
@@ -68,7 +69,7 @@ export function GraficoDiaSemana({ rows, metrica }: { rows: RncRow[]; metrica: M
             <g key={d.i}>
               <path
                 d={caminhoBarraArredondada(x, y, w, Math.max(h, 0), true)}
-                fill="var(--rnc-seq-3)"
+                fill={GRAD_V_SEQ3}
                 className="mk"
                 onMouseMove={(e) =>
                   mostrar(e, DOWNOME[d.i], [

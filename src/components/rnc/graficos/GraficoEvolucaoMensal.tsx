@@ -4,6 +4,7 @@ import { agrupa } from "@/domain/rnc-filtros";
 import { fmtMet, mesLab, nf0, nf1, type Metrica } from "@/domain/rnc-formatacao";
 import { R_MES } from "@/domain/rnc-tipos";
 import type { RncData, RncRow } from "@/domain/rnc-tipos";
+import { GRAD_V_SEQ4, fundoGradiente } from "../paleta";
 import { caminhoBarraArredondada, ticksEixo } from "./svg-math";
 import { TooltipFlutuante } from "./TooltipFlutuante";
 import { useTooltipFlutuante } from "./useTooltipFlutuante";
@@ -80,7 +81,7 @@ export function GraficoEvolucaoMensal({
             <g key={d.i}>
               <path
                 d={caminhoBarraArredondada(x, y, w, h, true)}
-                fill="var(--rnc-seq-4)"
+                fill={GRAD_V_SEQ4}
                 className={`mk${ativo ? "" : " dim"}`}
                 style={{ cursor: onClickMes ? "pointer" : "default" }}
                 onMouseMove={(e) =>
@@ -134,7 +135,7 @@ export function GraficoEvolucaoMensal({
 
       <div className="legend-top" style={{ marginTop: 8 }}>
         <span className="lg">
-          <span className="sw" style={{ background: "var(--rnc-seq-4)" }} />
+          <span className="sw" style={{ background: fundoGradiente("var(--rnc-seq-4)") }} />
           {metrica === "n" ? "Nº de reclamações" : "Qtd. c/ problema"}
         </span>
         <span className="lg">

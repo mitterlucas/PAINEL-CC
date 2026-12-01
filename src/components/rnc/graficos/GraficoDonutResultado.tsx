@@ -4,7 +4,7 @@ import { agrupa } from "@/domain/rnc-filtros";
 import { fmtMet, nf0, nf1, type Metrica } from "@/domain/rnc-formatacao";
 import { R_RES } from "@/domain/rnc-tipos";
 import type { RncData, RncRow } from "@/domain/rnc-tipos";
-import { COR_RESULTADO } from "../paleta";
+import { COR_RESULTADO, GRAD_RESULTADO, fundoGradiente } from "../paleta";
 import { TooltipFlutuante } from "./TooltipFlutuante";
 import { useTooltipFlutuante } from "./useTooltipFlutuante";
 
@@ -70,7 +70,7 @@ export function GraficoDonutResultado({
             <path
               key={d.chave}
               d={`M${x0} ${y0}A${RO} ${RO} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${RI} ${RI} 0 ${large} 0 ${x3} ${y3}Z`}
-              fill={COR_RESULTADO[d.chave]}
+              fill={GRAD_RESULTADO[d.chave]}
               className={`mk${ativo(d.chave) ? "" : " dim"}`}
               style={{ cursor: onClickRes ? "pointer" : "default" }}
               onMouseMove={(e) =>
@@ -106,7 +106,7 @@ export function GraficoDonutResultado({
           const y = 32 + i * 34;
           return (
             <g key={d.chave}>
-              <rect x={200} y={y - 8} width={10} height={10} rx={3} fill={COR_RESULTADO[d.chave]} />
+              <rect x={200} y={y - 8} width={10} height={10} rx={3} fill={GRAD_RESULTADO[d.chave]} />
               <text x={217} y={y + 1} className="vl">
                 {data.ress[d.chave]}
               </text>
@@ -149,7 +149,7 @@ export function GraficoDonutResultado({
             <tr key={d.chave}>
               <td>
                 <span className="pill" style={{ color: "var(--rnc-ink)" }}>
-                  <i style={{ background: COR_RESULTADO[d.chave] }} />
+                  <i style={{ background: fundoGradiente(COR_RESULTADO[d.chave]) }} />
                   {data.ress[d.chave]}
                 </span>
               </td>

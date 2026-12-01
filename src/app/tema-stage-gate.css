@@ -1,0 +1,231 @@
+/*
+ * PRÉVIA — 3 temas fixos no padrão do Stage-Gate (Claro, Escuro, Névoa), com a identidade visual do site
+ * alltak.com.br (levantada em 01/12/2026):
+ *   - Marca: azul Alltak #0080FF, marinho #00205B, marinho profundo #00153D/#000B1E, preto; dourado #C8A66A como
+ *     acento de apoio.
+ *   - Fontes: IBM Plex Sans no texto; Big Shoulders Display (condensada, caixa alta) nos títulos.
+ * Cores de SÉRIE dos gráficos (substituem o laranja do HTML original):
+ *   Procedente = azul Alltak · Improcedente = dourado · Acordo Comercial = verde-água · Não classificado = cinza.
+ *   A escala sequencial (barras de volume, mapa de calor) vai do azul-claro ao marinho.
+ * Visual suave: quadros com fundo em degradê (mais claro em cima), sombras difusas e cantos maiores; barras, fatias
+ * e amostras de legenda em degradê da cor cheia (topo/esquerda) até o marinho da marca (base/direita), como as
+ * faixas do site (GradientesRnc.tsx; intensidade por tema em --rnc-grad-luz/--rnc-grad-fundo/--rnc-grad-escuro).
+ * Para desfazer: apagar este arquivo e o import em layout.tsx (+ voltar ThemeProvider/ThemeToggleButton/paleta).
+ */
+
+/* ---------------- Séries (todas as mídias, inclusive impressão) ---------------- */
+:root {
+  --rnc-s1: #0a7cf0;
+  --rnc-s2: #b08d4f;
+  --rnc-s3: #149b98;
+  --rnc-seq-1: #dcebff;
+  --rnc-seq-2: #a9cdfb;
+  --rnc-seq-3: #6aa9f5;
+  --rnc-seq-4: #0a7cf0;
+  --rnc-seq-5: #0657b8;
+  --rnc-seq-6: #00205b;
+}
+@media screen {
+  :root.dark {
+    --rnc-s1: #3d9bff;
+    --rnc-s2: #d6b77e;
+    --rnc-s3: #2cc4c0;
+    --rnc-seq-1: #0b1a33;
+    --rnc-seq-2: #10305f;
+    --rnc-seq-3: #1a5296;
+    --rnc-seq-4: #3d9bff;
+    --rnc-seq-5: #7ab9ff;
+    --rnc-seq-6: #b5d7ff;
+  }
+}
+@media print {
+  /* No papel vale sempre a versão clara das séries (o bloco de impressão de globals.css ainda tem o laranja). */
+  :root.dark,
+  :root.nevoa {
+    --rnc-s1: #0a7cf0;
+    --rnc-s2: #b08d4f;
+    --rnc-s3: #149b98;
+    --rnc-seq-1: #dcebff;
+    --rnc-seq-2: #a9cdfb;
+    --rnc-seq-3: #6aa9f5;
+    --rnc-seq-4: #0a7cf0;
+    --rnc-seq-5: #0657b8;
+    --rnc-seq-6: #00205b;
+  }
+}
+
+@media screen {
+  /* ---------------- Comum aos 3 temas ---------------- */
+  :root {
+    --font-rnc: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-titulo: var(--font-big-shoulders), var(--font-plex-sans), "Arial Narrow", sans-serif;
+  }
+  h1 {
+    font-family: var(--font-titulo);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--rnc-marca-titulo);
+  }
+  .card h2 {
+    font-family: var(--font-titulo);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--rnc-acao);
+  }
+  .kpi .v {
+    font-family: var(--font-titulo);
+    font-size: 36px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------------- Claro ---------------- */
+  :root:not(.dark):not(.nevoa) {
+    --rnc-plane: #eef3fb;
+    --rnc-surface: #ffffff;
+    --rnc-surface-2: #f3f7fd;
+    --rnc-ink: #000b1e;
+    --rnc-ink-2: #34405a;
+    --rnc-muted: #5c6880;
+    --rnc-grid: #e1e8f4;
+    --rnc-axis: #c2cde0;
+    --rnc-border: #dbe4f2;
+    --rnc-chip: #e6effc;
+    --rnc-good: #0f7d4f;
+    --rnc-crit: #d82838;
+    --rnc-acao: #0066cc;
+    --rnc-acao-tinta: #ffffff;
+    --rnc-marca-titulo: #00205b;
+    --rnc-shadow: 0 1px 2px rgb(0 32 91 / 0.05), 0 10px 30px rgb(0 32 91 / 0.07);
+    --rnc-grad-luz: 100%;
+    --rnc-grad-fundo: 38%;
+    --rnc-grad-escuro: #00205b;
+    --rnc-quadro: linear-gradient(180deg, #ffffff 0%, #f1f6fd 100%);
+  }
+  :root:not(.dark):not(.nevoa) :is(.card, .kpi, .filters) {
+    background: var(--rnc-quadro);
+    border-radius: 16px;
+  }
+  :root:not(.dark):not(.nevoa) .tbtn {
+    background: linear-gradient(180deg, #ffffff, #ebf2fc);
+    border: 1px solid #c5d4ec;
+    box-shadow: 0 2px 8px rgb(0 32 91 / 0.1);
+    color: #00205b;
+    font-weight: 600;
+  }
+  :root:not(.dark):not(.nevoa) .tbtn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ffffff, #dfeafb);
+  }
+  :root:not(.dark):not(.nevoa) .tbtn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 3px rgb(0 32 91 / 0.12);
+  }
+  :root:not(.dark):not(.nevoa) tbody tr:hover td {
+    background: #f2f7ff;
+  }
+
+  /* ---------------- Escuro (preto + marinho do site) ---------------- */
+  :root.dark {
+    --rnc-plane: #000b1e;
+    --rnc-surface: #08152c;
+    --rnc-surface-2: #0c1d3a;
+    --rnc-ink: #f3f6fb;
+    --rnc-ink-2: #c2cbdc;
+    --rnc-muted: #8a96ad;
+    --rnc-grid: #16284a;
+    --rnc-axis: #23395f;
+    --rnc-border: rgba(255, 255, 255, 0.1);
+    --rnc-chip: #0c1d3a;
+    --rnc-good: #34d399;
+    --rnc-crit: #f87171;
+    --rnc-acao: #3d9bff;
+    --rnc-acao-tinta: #000b1e;
+    --rnc-marca-titulo: #ffffff;
+    --rnc-vidro: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025));
+    --rnc-vidro-borda: rgb(255 255 255 / 0.1);
+    --rnc-grad-luz: 100%;
+    --rnc-grad-fundo: 50%;
+    --rnc-grad-escuro: #00205b;
+    --rnc-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 8px 28px rgb(0 0 0 / 0.4);
+  }
+  :root.dark body {
+    background:
+      radial-gradient(55rem 38rem at 8% -5%, rgb(0 128 255 / 0.28), transparent 62%),
+      radial-gradient(48rem 36rem at 95% 10%, rgb(0 32 91 / 0.75), transparent 60%),
+      radial-gradient(60rem 45rem at 45% 115%, rgb(0 85 170 / 0.3), transparent 62%),
+      linear-gradient(160deg, #000000, #000b1e);
+    background-attachment: fixed;
+  }
+  :root.dark .hc-hi {
+    fill: #000b1e;
+  }
+
+  /* ---------------- Névoa (azul-acinzentado puxado para o marinho) ---------------- */
+  :root.nevoa {
+    color-scheme: light;
+    --rnc-plane: #cbd6e6;
+    --rnc-surface: #e8eef7;
+    --rnc-surface-2: #d9e3f1;
+    --rnc-ink: #0b1a33;
+    --rnc-ink-2: #34425c;
+    --rnc-muted: #4a5973;
+    --rnc-grid: #b3c1d6;
+    --rnc-axis: #8d9db8;
+    --rnc-border: rgba(0, 32, 91, 0.14);
+    --rnc-chip: #d9e3f1;
+    --rnc-good: #047857;
+    --rnc-crit: #b91c1c;
+    --rnc-acao: #0057b3;
+    --rnc-acao-tinta: #ffffff;
+    --rnc-marca-titulo: #00205b;
+    --rnc-vidro: linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.36));
+    --rnc-vidro-borda: rgb(255 255 255 / 0.7);
+    --rnc-grad-luz: 100%;
+    --rnc-grad-fundo: 40%;
+    --rnc-grad-escuro: #00205b;
+    --rnc-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 8px 28px rgb(0 32 91 / 0.1);
+  }
+  :root.nevoa body {
+    background:
+      radial-gradient(55rem 38rem at 8% -5%, rgb(0 128 255 / 0.2), transparent 62%),
+      radial-gradient(48rem 36rem at 95% 10%, rgb(0 32 91 / 0.18), transparent 60%),
+      radial-gradient(60rem 45rem at 45% 115%, rgb(0 85 170 / 0.16), transparent 62%),
+      linear-gradient(160deg, #d5deeb, #c2cee0);
+    background-attachment: fixed;
+  }
+
+  /* Vidro (Escuro e Névoa): cartões, KPIs e barra de filtros translúcidos com desfoque. */
+  :root:is(.dark, .nevoa) :is(.card, .kpi, .filters) {
+    background: var(--rnc-vidro);
+    border-color: var(--rnc-vidro-borda);
+    border-radius: 20px;
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+  }
+  :root:is(.dark, .nevoa) :is(.chip:not([aria-pressed="true"]), .tbtn, input[type="search"], select) {
+    background: var(--rnc-vidro);
+    border-color: var(--rnc-vidro-borda);
+  }
+
+  /* Cor de ação (azul da marca) em chip ativo, faixa do topo e selo. */
+  .chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--rnc-acao), color-mix(in srgb, var(--rnc-acao) 45%, #00205b));
+    border-color: var(--rnc-acao);
+    color: var(--rnc-acao-tinta);
+  }
+  .idbar {
+    border-bottom-color: var(--rnc-acao);
+  }
+  .idbar .conf {
+    color: var(--rnc-acao);
+    border-color: var(--rnc-acao);
+  }
+  input[type="search"]:focus-visible,
+  select:focus-visible,
+  .chip:focus-visible,
+  .tbtn:focus-visible {
+    outline: 2px solid var(--rnc-acao);
+    outline-offset: 1px;
+  }
+}

@@ -3,7 +3,7 @@
 import { nf0, nf1, mesLab } from "@/domain/rnc-formatacao";
 import { R_MES, R_RES } from "@/domain/rnc-tipos";
 import type { RncData, RncRow } from "@/domain/rnc-tipos";
-import { COR_RESULTADO } from "../paleta";
+import { COR_RESULTADO, GRAD_RESULTADO, fundoGradiente } from "../paleta";
 import { TooltipFlutuante } from "./TooltipFlutuante";
 import { useTooltipFlutuante } from "./useTooltipFlutuante";
 
@@ -81,7 +81,7 @@ export function GraficoStackMensal({
                   width={w}
                   height={Math.max(0, s.h - 2)}
                   rx={2}
-                  fill={COR_RESULTADO[s.ridx]}
+                  fill={GRAD_RESULTADO[s.ridx]}
                   className={`mk${ativo(s.ridx) ? "" : " dim"}`}
                   style={{ cursor: onClickRes ? "pointer" : "default" }}
                   onMouseMove={(e) =>
@@ -105,7 +105,7 @@ export function GraficoStackMensal({
       <div className="legend-top" style={{ marginTop: 8 }}>
         {data.ress.map((r, i) => (
           <span className="lg" key={r}>
-            <span className="sw" style={{ background: COR_RESULTADO[i] }} />
+            <span className="sw" style={{ background: fundoGradiente(COR_RESULTADO[i]) }} />
             {r}
           </span>
         ))}
