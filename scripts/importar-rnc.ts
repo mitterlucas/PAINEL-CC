@@ -105,7 +105,19 @@ function lerRegistros(arquivo: string): RegistroParcial[] {
     defval: "",
   }) as unknown[][];
 
-  const cabecalho = (linhas[0] as unknown[]).map((h) => String(h));
+  // Exports antigos têm o cabeçalho na linha 1; a partir de nov/2026 o
+  // Sankhya passou a gerar 2 linhas de título antes ("Relacionamento
+  // Telemarketing" + emissão/total/usuário). Procura a 1ª linha que tenha a
+  // coluna "Nro. Único" em vez de assumir a posição.
+  const iCab = linhas.findIndex((l) =>
+    (l as unknown[]).some((h) => String(h).trim() === COLUNAS.nroUnico),
+  );
+  if (iCab < 0) {
+    throw new Error(
+      `${arquivo}: nenhuma linha com a coluna "${COLUNAS.nroUnico}" encontrada`,
+    );
+  }
+  const cabecalho = (linhas[iCab] as unknown[]).map((h) => String(h));
   const cResultado = indiceColuna(cabecalho, COLUNAS.resultado);
   const cData = indiceColuna(cabecalho, COLUNAS.dataHora);
   const cNro = indiceColuna(cabecalho, COLUNAS.nroUnico);
@@ -116,7 +128,7 @@ function lerRegistros(arquivo: string): RegistroParcial[] {
   const registros: RegistroParcial[] = [];
   let excluidasSemNro = 0;
 
-  for (let i = 1; i < linhas.length; i++) {
+  for (let i = iCab + 1; i < linhas.length; i++) {
     const r = linhas[i];
     const nro = r[cNro];
     // A linha de total da planilha (e qualquer linha residual) não tem

@@ -344,6 +344,16 @@ reverificar; a lógica está descrita acima, não precisa arqueologia).
   → out "Procedente", código 16, data 15/10) — vale o de outubro. `rnc.json`:
   1.367 registros, 2026-01 a 2026-10, soma 94.514,95, 982 procedentes;
   conferido que nenhum dos 1.267 anteriores sumiu nem mudou (exceto o 18490).
+- **2026-12-01 — dados de novembro adicionados:** export salvo como
+  `Relacionamento_Telemarketing_2026-11.xls` (92 registros, todos 2026-11,
+  sem Nro. Único repetido). **Formato do export mudou:** agora vem com 2
+  linhas de título ("Relacionamento Telemarketing" + emissão/total/usuário)
+  antes do cabeçalho — `importar-rnc.ts` passou a procurar a 1ª linha que
+  contém "Nro. Único" em vez de assumir a linha 1 (compatível com os
+  arquivos antigos). `rnc.json`: 1.459 registros, 2026-01 a 2026-11, soma
+  98.579,45, 1.024 procedentes (42 em nov); conferido que nenhum dos 1.367
+  anteriores sumiu nem mudou. Testes de integração atualizados (inclusive
+  `porMes` agora com 11 meses).
 - **Decisão descartada em 2026-09-21 — upload de `.xlsx` pela própria UI do
   relatório:** usuário pediu diagnóstico sobre substituir o fluxo manual
   (`pnpm importar-rnc` + commit) por upload direto na interface. Duas
